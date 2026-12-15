@@ -12,7 +12,8 @@ Start a new message, reply to a message or open a saved draft. The **Send as** m
 
 - **HTML** uses Tuta's rich text editor. The first row controls characters and colors. The second handles headings, quotes, code, lists, indentation, alignment, links, images, video links and tables. Select text or place the caret before choosing a command. Tuta's formatting button collapses or expands the ribbon.
 - **Colors** opens from either color button in the HTML ribbon. Choose a text color on the left or a background color on the right. Each column offers **Custom color…** and **No color**. Selecting **No color** clears only that column's formatting.
-- **Selected text** gets a small toolbar when you select it with the mouse in the HTML body. Use bold, italic, underline, text or background color, or a link. The toolbar works with the main ribbon collapsed. Click elsewhere or press Escape to dismiss it.
+- **Selected text** gets a small toolbar when you select it with the mouse in the HTML body. Use bold, italic, underline, text or background color, links or **Clear formatting**. The toolbar works with the main ribbon collapsed. Click elsewhere or press Escape to dismiss it.
+- **Clear formatting** is also available in the ribbon's first row and the HTML body's right-click menu. Select text to clear its formatting, or place the cursor in a paragraph or table cell to clear that paragraph or cell. Clearing complete cells removes their text and background colors and keeps the table structure. Undo restores the formatting.
 - **Plain text** opens a text area with native keyboard editing. Links include their address and list items include their marker. Switching back to HTML before editing the plain text restores the formatted body in the open composer. After a plain text edit, switching back uses the edited text.
 - **OpenPGP** uses plain text for encryption and signing. Tuta asks before switching an HTML draft to plain text. Select the grayed-out **HTML** tab to turn off OpenPGP for this draft and switch back. Canceling either prompt leaves the draft unchanged.
 - **Media** uses Tuta's image picker for inline images. The video command inserts an HTTP or HTTPS link that the recipient can open.
@@ -36,6 +37,8 @@ The draft stores the table and colors as HTML. The editing controls stay in the 
 The plugin reads the open draft’s body, edits it through the composer and applies the chosen format to the send request. The manifest declares no data collection.
 
 The plugin uses Tuta's draft, encryption and send services. A saved draft's format choice is remembered in this desktop profile. The plugin stores the draft ID and format for that choice. Local recovery uses Tuta's autosave record.
+
+The [desktop entry](main.mjs) adds **Clear formatting** to Tuta's native menu. The composer keeps the selection in the originating window. Only the menu label and a temporary action ID pass between the plugin's renderer and main process for this command.
 
 ## Compose themes
 

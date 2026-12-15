@@ -1,7 +1,7 @@
 {
   "id": "mail-text-editor-plus",
   "name": "Mail Text Editor Plus",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "icon": "assets/icon.png",
   "images": [
     {
@@ -350,6 +350,7 @@
     }
   },
   "entries": {
+    "main": "main.mjs",
     "renderer": "renderer.js",
     "worker": "worker.js",
     "style": "ribbon.css"

@@ -3,6 +3,71 @@ import { createSelectionToolbar } from "./selectionToolbar.js"
 import { createTableTools } from "./tables.js"
 
 const blockTags = "div,p,h1,h2,h3,h4,h5,h6"
+const formatBlocks = blockTags + ",pre,li,td,th,blockquote"
+
+function restoreCaret(block, offset) {
+    const caret = new Range()
+    caret.selectNodeContents(block)
+    const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT)
+    while (walker.nextNode()) {
+        const node = walker.currentNode
+        if (offset <= node.length) {
+            caret.setStart(node, offset)
+            break
+        }
+        offset -= node.length
+    }
+    caret.collapse(true)
+    return caret
+}
+
+export function clearFormatting(editor, selection) {
+    if (!editor.isAttached() || !editor.isEditable()) return
+    const root = editor.getDOM()
+    if (!root.contains(selection.commonAncestorContainer)) return
+    editor.focus()
+    const { squire } = editor
+    squire.saveUndoState(selection)
+    const range = selection.cloneRange()
+    let caretBlock, caretOffset
+    if (range.collapsed) {
+        const node = range.startContainer
+        const element = node.nodeType === Node.TEXT_NODE ? node.parentElement : node
+        caretBlock = element.closest("td,th") ?? element.closest(formatBlocks)
+        if (!caretBlock || caretBlock === root || !root.contains(caretBlock)) return
+        range.setStart(caretBlock, 0)
+        caretOffset = range.toString().length
+        range.selectNodeContents(caretBlock)
+    }
+    const blocks = Array.from(root.querySelectorAll(formatBlocks)).filter(block => range.intersectsNode(block))
+    const result = new Range()
+    let first = true
+    for (const block of blocks) {
+        const part = new Range()
+        part.selectNodeContents(block)
+        if (block.contains(range.startContainer)) part.setStart(range.startContainer, range.startOffset)
+        if (block.contains(range.endContainer)) part.setEnd(range.endContainer, range.endOffset)
+        if (part.collapsed && block.textContent) continue
+        const whole = part.toString() === block.textContent
+        if (whole) {
+            for (const prop of ["color", "background-color", "font", "font-family", "font-size", "font-weight", "font-style",
+                "text-decoration", "text-align", "margin-inline-start"]) block.style.removeProperty(prop)
+        }
+        if (block.querySelector(formatBlocks + ",table")) continue
+        squire.removeAllFormatting(part)
+        if (whole && block.matches("h1,h2,h3,h4,h5,h6,pre")) {
+            const paragraph = squire.createDefaultBlock(Array.from(block.childNodes))
+            block.replaceWith(paragraph)
+            if (block === caretBlock) caretBlock = paragraph
+            part.selectNodeContents(paragraph)
+        }
+        if (first) result.setStart(part.startContainer, part.startOffset)
+        result.setEnd(part.endContainer, part.endOffset)
+        first = false
+    }
+    if (caretBlock) editor.setSelection(restoreCaret(caretBlock, caretOffset))
+    else if (!first) editor.setSelection(result)
+}
 
 function setHeading(squire, tag) {
     squire.modifyBlocks(fragment => {
@@ -101,8 +166,9 @@ export function createRibbon(api, m, lang) {
         ]
         const colors = (table = false) => m(ColorTools, { text, squire, icon, info, rememberSelection, takeSelection, run, table, editable: editor.isEditable() })
         const link = graphic => command(text.link, graphic, () => editor.hasStyle("a") ? squire.removeLink() : editor.makeLink())
+        const clear = graphic => button(text.clear, graphic, (_anchor, range) => clearFormatting(editor, range))
         const mini = m(SelectionToolbar, { editor, label: text.selectionTools,
-            controls: () => [...textStyles(), divider(), colors(), divider(), link(icon("Chainlink"))] })
+            controls: () => [...textStyles(), divider(), colors(), divider(), link(icon("Chainlink")), clear(icon("FormatClear"))] })
         const edges = m(TableEdges, { editor, text, icon, createDropdown, run })
         if (!expanded) return [null, mini, edges]
         const full = m(".bt-mtep-ribbon", [
@@ -115,6 +181,7 @@ export function createRibbon(api, m, lang) {
                 colors(), divider(),
                 toggle(text.sup, ["x", m("sup", "2")], "SUP", "superscript", "removeSuperscript"),
                 toggle(text.sub, ["x", m("sub", "2")], "SUB", "subscript", "removeSubscript"),
+                divider(), clear([icon("FormatClear"), text.clear]),
             ]),
             m(".bt-mtep-row", { role: "toolbar", "aria-label": text.layout }, [
                 m("span.bt-mtep-caption", text.layout),
@@ -131,8 +198,7 @@ export function createRibbon(api, m, lang) {
                     if (URL.canParse(url) && ["http:", "https:"].includes(new URL(url).protocol)) run(() => squire.makeLink(url), range)
                     else await Dialog.message("invalidLink_msg")
                 }),
-                m(TablePicker, { editor, text, icon, button, run }), colors(true), divider(),
-                command(text.clear, icon("FormatClear"), () => squire.removeAllFormatting()),
+                m(TablePicker, { editor, text, icon, button, run }), colors(true),
             ]),
         ])
         return [full, mini, edges]

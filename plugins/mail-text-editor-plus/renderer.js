@@ -1,5 +1,5 @@
 import { htmlToText, textToHtml } from "./body.js"
-import { createRibbon } from "./ribbon.js"
+import { clearFormatting, createRibbon } from "./ribbon.js"
 import { labels } from "./strings.js"
 
 const editorPath = "src/applications/mail-app/mail/editor/MailEditor.ts"
@@ -20,6 +20,27 @@ export default {
         const recovered = new WeakMap()
         let editorClass
         api.modules.on(editorPath, module => { editorClass = module.MailEditor })
+
+        let context
+        api.scope.on(document, "contextmenu", event => {
+            context = null
+            for (const owner of active.keys()) {
+                const { editor, sendMailModel } = owner
+                if (states.get(sendMailModel).mode !== "html" || !editor.domElement?.contains(event.target) || !editor.isEditable()) continue
+                context = { owner, range: editor.squire.getSelection().cloneRange(), id: crypto.randomUUID() }
+                break
+            }
+        }, { capture: true })
+        this.messages = {
+            formatAction: () => context && { id: context.id, label: labels(lang.code).clear },
+            clearFormatting: id => {
+                if (context?.id !== id) return
+                const { owner, range } = context
+                context = null
+                if (states.get(owner.sendMailModel).mode === "html") clearFormatting(owner.editor, range)
+                m.redraw()
+            },
+        }
 
         function remember(id, mode) {
             try {
@@ -68,6 +89,7 @@ export default {
             model.autosaveFacade = saving
             const originalExpanded = attrs.doShowToolbar()
             active.set(owner, (restoreEditor = false) => {
+                if (context?.owner === owner) context = null
                 delete owner[formatControl]
                 if (model.mailFacade === sending) model.mailFacade = mail
                 if (model.autosaveFacade === saving) model.autosaveFacade = autosave
