@@ -40,5 +40,16 @@
   "image": "Lisää kuva",
   "video": "Lisää videolinkki",
   "table": "Taulukko",
+  "tableSize": "Taulukon koko",
+  "rows": "Rivit",
+  "columns": "Sarakkeet",
+  "addRow": "Lisää rivi",
+  "addColumn": "Lisää sarake",
+  "deleteRow": "Poista rivi",
+  "deleteColumn": "Poista sarake",
+  "tableColors": "Taulukon värit",
+  "cell": "Solu",
+  "row": "Rivi",
+  "column": "Sarake",
   "clear": "Tyhjennä muotoilu"
 }

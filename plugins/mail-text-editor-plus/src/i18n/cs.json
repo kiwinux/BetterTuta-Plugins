@@ -40,5 +40,16 @@
   "image": "Vložte obrázek",
   "video": "Vložit video odkaz",
   "table": "Tabulka",
+  "tableSize": "Velikost tabulky",
+  "rows": "Řádky",
+  "columns": "Sloupce",
+  "addRow": "Přidat řádek",
+  "addColumn": "Přidat sloupec",
+  "deleteRow": "Odstranit řádek",
+  "deleteColumn": "Odstranit sloupec",
+  "tableColors": "Barvy tabulky",
+  "cell": "Buňka",
+  "row": "Řádek",
+  "column": "Sloupec",
   "clear": "Vyčistit formátování"
 }

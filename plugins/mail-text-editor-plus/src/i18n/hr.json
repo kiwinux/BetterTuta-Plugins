@@ -40,5 +40,16 @@
   "image": "Umetnite sliku",
   "video": "Umetni vezu na videozapis",
   "table": "Tablica",
+  "tableSize": "Veličina tablice",
+  "rows": "Redci",
+  "columns": "Stupci",
+  "addRow": "Dodaj redak",
+  "addColumn": "Dodaj stupac",
+  "deleteRow": "Izbriši redak",
+  "deleteColumn": "Izbriši stupac",
+  "tableColors": "Boje tablice",
+  "cell": "Ćelija",
+  "row": "Redak",
+  "column": "Stupac",
   "clear": "Očisti oblikovanje"
 }

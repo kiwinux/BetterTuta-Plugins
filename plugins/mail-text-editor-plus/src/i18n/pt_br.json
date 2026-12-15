@@ -40,5 +40,16 @@
   "image": "Inserir imagem",
   "video": "Inserir link de vídeo",
   "table": "Tabela",
+  "tableSize": "Tamanho da tabela",
+  "rows": "Linhas",
+  "columns": "Colunas",
+  "addRow": "Adicionar linha",
+  "addColumn": "Adicionar coluna",
+  "deleteRow": "Excluir linha",
+  "deleteColumn": "Excluir coluna",
+  "tableColors": "Cores da tabela",
+  "cell": "Célula",
+  "row": "Linha",
+  "column": "Coluna",
   "clear": "Limpar a formatação"
 }

@@ -40,5 +40,16 @@
   "image": "Masukkan gambar",
   "video": "Selitkan tautan video",
   "table": "Tabel",
+  "tableSize": "Ukuran tabel",
+  "rows": "Baris",
+  "columns": "Kolom",
+  "addRow": "Tambah baris",
+  "addColumn": "Tambah kolom",
+  "deleteRow": "Hapus baris",
+  "deleteColumn": "Hapus kolom",
+  "tableColors": "Warna tabel",
+  "cell": "Sel",
+  "row": "Baris",
+  "column": "Kolom",
   "clear": "Hapus format"
 }

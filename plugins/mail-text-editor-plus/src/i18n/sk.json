@@ -40,5 +40,16 @@
   "image": "Vložiť obrázok",
   "video": "Vloženie prepojenia na video",
   "table": "Tabuľka",
+  "tableSize": "Veľkosť tabuľky",
+  "rows": "Riadky",
+  "columns": "Stĺpce",
+  "addRow": "Pridať riadok",
+  "addColumn": "Pridať stĺpec",
+  "deleteRow": "Odstrániť riadok",
+  "deleteColumn": "Odstrániť stĺpec",
+  "tableColors": "Farby tabuľky",
+  "cell": "Bunka",
+  "row": "Riadok",
+  "column": "Stĺpec",
   "clear": "Vymazať formátovanie"
 }

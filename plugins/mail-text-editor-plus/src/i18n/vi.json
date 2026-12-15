@@ -40,5 +40,16 @@
   "image": "Thêm ảnh",
   "video": "Ghi liên kết video",
   "table": "Bảng",
+  "tableSize": "Kích thước bảng",
+  "rows": "Hàng",
+  "columns": "Cột",
+  "addRow": "Thêm hàng",
+  "addColumn": "Thêm cột",
+  "deleteRow": "Xóa hàng",
+  "deleteColumn": "Xóa cột",
+  "tableColors": "Màu bảng",
+  "cell": "Ô",
+  "row": "Hàng",
+  "column": "Cột",
   "clear": "Xoá định dạng"
 }

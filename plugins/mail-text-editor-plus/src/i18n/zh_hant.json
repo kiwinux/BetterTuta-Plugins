@@ -40,5 +40,16 @@
   "image": "插入圖像",
   "video": "插入影片連結",
   "table": "表格",
+  "tableSize": "表格大小",
+  "rows": "列數",
+  "columns": "欄數",
+  "addRow": "新增列",
+  "addColumn": "新增欄",
+  "deleteRow": "刪除列",
+  "deleteColumn": "刪除欄",
+  "tableColors": "表格色彩",
+  "cell": "儲存格",
+  "row": "列",
+  "column": "欄",
   "clear": "清除格式"
 }

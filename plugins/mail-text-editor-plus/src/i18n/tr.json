@@ -40,5 +40,16 @@
   "image": "Görsel ekle",
   "video": "Video bağlantısını ekle",
   "table": "Tablo",
+  "tableSize": "Tablo boyutu",
+  "rows": "Satırlar",
+  "columns": "Sütunlar",
+  "addRow": "Satır ekle",
+  "addColumn": "Sütun ekle",
+  "deleteRow": "Satırı sil",
+  "deleteColumn": "Sütunu sil",
+  "tableColors": "Tablo renkleri",
+  "cell": "Hücre",
+  "row": "Satır",
+  "column": "Sütun",
   "clear": "Biçimlendirmeyi sil"
 }

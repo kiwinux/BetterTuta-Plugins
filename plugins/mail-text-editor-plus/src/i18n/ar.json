@@ -40,5 +40,16 @@
   "image": "إدراج صورة",
   "video": "إدراج وصلة فيديو",
   "table": "جدول",
+  "tableSize": "حجم الجدول",
+  "rows": "الصفوف",
+  "columns": "الأعمدة",
+  "addRow": "إضافة صف",
+  "addColumn": "إضافة عمود",
+  "deleteRow": "حذف الصف",
+  "deleteColumn": "حذف العمود",
+  "tableColors": "ألوان الجدول",
+  "cell": "خلية",
+  "row": "صف",
+  "column": "عمود",
   "clear": "وضوح الشكل"
 }

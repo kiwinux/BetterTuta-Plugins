@@ -40,5 +40,16 @@
   "image": "Insertar imaxe",
   "video": "Inserir ligazón ao vídeo",
   "table": "Táboa",
+  "tableSize": "Tamaño da táboa",
+  "rows": "Filas",
+  "columns": "Columnas",
+  "addRow": "Engadir fila",
+  "addColumn": "Engadir columna",
+  "deleteRow": "Eliminar fila",
+  "deleteColumn": "Eliminar columna",
+  "tableColors": "Cores da táboa",
+  "cell": "Cela",
+  "row": "Fila",
+  "column": "Columna",
   "clear": "Limpar o formato"
 }

@@ -40,5 +40,16 @@
   "image": "Bild einfügen",
   "video": "Videolink einfügen",
   "table": "Tabelle",
+  "tableSize": "Tabellengröße",
+  "rows": "Zeilen",
+  "columns": "Spalten",
+  "addRow": "Zeile hinzufügen",
+  "addColumn": "Spalte hinzufügen",
+  "deleteRow": "Zeile löschen",
+  "deleteColumn": "Spalte löschen",
+  "tableColors": "Tabellenfarben",
+  "cell": "Zelle",
+  "row": "Zeile",
+  "column": "Spalte",
   "clear": "Formatierung löschen"
 }

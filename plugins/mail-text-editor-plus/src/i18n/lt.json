@@ -40,5 +40,16 @@
   "image": "Įterpti paveikslėlį",
   "video": "Įterpti vaizdo įrašo nuorodą",
   "table": "Lentelė",
+  "tableSize": "Lentelės dydis",
+  "rows": "Eilutės",
+  "columns": "Stulpeliai",
+  "addRow": "Pridėti eilutę",
+  "addColumn": "Pridėti stulpelį",
+  "deleteRow": "Ištrinti eilutę",
+  "deleteColumn": "Ištrinti stulpelį",
+  "tableColors": "Lentelės spalvos",
+  "cell": "Langelis",
+  "row": "Eilutė",
+  "column": "Stulpelis",
   "clear": "Išvalyti formatavimą"
 }

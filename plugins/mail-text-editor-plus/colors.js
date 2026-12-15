@@ -43,6 +43,24 @@ function selectionColors(editor, range) {
     return colors
 }
 
+function tableCell(range) {
+    const node = range?.startContainer
+    return (node?.nodeType === Node.TEXT_NODE ? node.parentElement : node)?.closest("td,th")
+}
+
+function tableCells(cell, scope) {
+    if (scope === "cell") return [cell]
+    if (scope === "row") return Array.from(cell.parentElement.cells)
+    const rows = Array.from(cell.closest("table").rows)
+    if (scope === "column") return rows.map(row => row.cells[cell.cellIndex]).filter(Boolean)
+    return rows.flatMap(row => Array.from(row.cells))
+}
+
+function tableColors(cells) {
+    const common = prop => cells.every(cell => cell.style[prop] === cells[0].style[prop]) ? hexColor(cells[0].style[prop]) : undefined
+    return { color: common("color"), backgroundColor: common("backgroundColor") }
+}
+
 function navigateGrid(event) {
     const buttons = Array.from(event.currentTarget.children)
     const index = buttons.indexOf(event.target)
@@ -63,9 +81,12 @@ export function createColorTools(m) {
     return function ColorTools() {
         const id = "bt-mtep-colors-" + crypto.randomUUID()
         let panel, opener, range, colors
+        let scope = "cell"
         return {
             view({ attrs }) {
-                const { text, squire, icon, info, rememberSelection, takeSelection, run } = attrs
+                const { text, squire, icon, info, rememberSelection, takeSelection, run, table } = attrs
+                const cell = table && tableCell(range ?? squire?.getSelection())
+                const title = table ? text.tableColors : text.colors
                 function open(event, prop) {
                     event.preventDefault()
                     const trigger = event.currentTarget
@@ -75,22 +96,28 @@ export function createColorTools(m) {
                     }
                     opener = trigger
                     range = takeSelection(trigger)
-                    colors = selectionColors(squire, range)
+                    colors = table ? tableColors(tableCells(tableCell(range), scope)) : selectionColors(squire, range)
                     m.redraw.sync()
                     panel.showPopover({ source: trigger })
                     panel.querySelector('[data-color-group="' + prop + '"] .bt-mtep-swatches [tabindex="0"]').focus({ preventScroll: true })
                 }
                 function apply(prop, value) {
                     panel.hidePopover()
-                    run(() => prop === "color" ? squire.setTextColor(value) : squire.setHighlightColor(value), range)
+                    run(() => {
+                        if (table) {
+                            squire.saveUndoState()
+                            for (const target of tableCells(cell, scope)) target.style[prop] = value
+                        } else if (prop === "color") squire.setTextColor(value)
+                        else squire.setHighlightColor(value)
+                    }, range)
                 }
                 function trigger(prop, label, glyph, fallback) {
                     return m("button.bt-mtep-color", {
                         type: "button", title: label, "aria-label": label, "aria-haspopup": "dialog", "aria-controls": id, popovertarget: id,
                         "aria-expanded": String(!!colors && opener?.getAttribute("aria-label") === label),
-                        disabled: !squire || !attrs.editable, onpointerdown: rememberSelection,
+                        disabled: !squire || !attrs.editable || (table && !cell), onpointerdown: rememberSelection,
                         onmousedown: event => event.preventDefault(), onclick: event => open(event, prop),
-                    }, m("span", { style: { borderColor: info[prop] || fallback } }, glyph))
+                    }, m("span", { style: { borderColor: (table ? cell?.style.backgroundColor : info[prop]) || fallback } }, glyph))
                 }
                 function group(prop, label, fallback) {
                     const current = colors[prop]
@@ -113,9 +140,11 @@ export function createColorTools(m) {
                     ])
                 }
                 return m("span.bt-mtep-colors", { style: { anchorName: "--" + id } }, [
-                    trigger("color", text.color, "A", "currentColor"),
-                    trigger("backgroundColor", text.highlight, icon("ColorpaletteOutline"), "#ffdf80"),
-                    m("div.bt-mtep-color-panel", { id, popover: "auto", role: "dialog", "aria-label": text.colors,
+                    table ? trigger("backgroundColor", title, icon("GridFilled"), "currentColor") : [
+                        trigger("color", text.color, "A", "currentColor"),
+                        trigger("backgroundColor", text.highlight, icon("ColorpaletteOutline"), "#ffdf80"),
+                    ],
+                    m("div.bt-mtep-color-panel", { id, popover: "auto", role: "dialog", "aria-label": title,
                         style: { positionAnchor: "--" + id },
                         oncreate: vnode => { panel = vnode.dom },
                         ontoggle: () => {
@@ -134,6 +163,14 @@ export function createColorTools(m) {
                             }
                         },
                     }, colors && [
+                        table && m(".bt-mtep-color-scope", { role: "group", "aria-label": title },
+                            ["cell", "row", "column", "table"].map(key => m("button", {
+                                type: "button", "aria-pressed": String(key === scope),
+                                onclick: () => {
+                                    scope = key
+                                    colors = tableColors(tableCells(cell, scope))
+                                },
+                            }, text[key]))),
                         group("color", text.color, "#000000"),
                         group("backgroundColor", text.background, "#FFFFFF"),
                     ]),

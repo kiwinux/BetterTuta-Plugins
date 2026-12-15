@@ -40,5 +40,16 @@
   "image": "Introdu o imagine",
   "video": "Inserează link video",
   "table": "Tabel",
+  "tableSize": "Dimensiunea tabelului",
+  "rows": "Rânduri",
+  "columns": "Coloane",
+  "addRow": "Adaugă rând",
+  "addColumn": "Adaugă coloană",
+  "deleteRow": "Șterge rândul",
+  "deleteColumn": "Șterge coloana",
+  "tableColors": "Culorile tabelului",
+  "cell": "Celulă",
+  "row": "Rând",
+  "column": "Coloană",
   "clear": "Șterge formatarea"
 }

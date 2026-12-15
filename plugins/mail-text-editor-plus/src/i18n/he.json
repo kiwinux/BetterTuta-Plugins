@@ -40,5 +40,16 @@
   "image": "הוספת תמונה",
   "video": "הוספת קישור וידאו",
   "table": "טבלה",
+  "tableSize": "גודל הטבלה",
+  "rows": "שורות",
+  "columns": "עמודות",
+  "addRow": "הוספת שורה",
+  "addColumn": "הוספת עמודה",
+  "deleteRow": "מחיקת שורה",
+  "deleteColumn": "מחיקת עמודה",
+  "tableColors": "צבעי טבלה",
+  "cell": "תא",
+  "row": "שורה",
+  "column": "עמודה",
   "clear": "מיון"
 }

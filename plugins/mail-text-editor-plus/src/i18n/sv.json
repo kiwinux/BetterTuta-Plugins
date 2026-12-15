@@ -40,5 +40,16 @@
   "image": "Infoga bild",
   "video": "Infoga videolänk",
   "table": "Tabell",
+  "tableSize": "Tabellstorlek",
+  "rows": "Rader",
+  "columns": "Kolumner",
+  "addRow": "Lägg till rad",
+  "addColumn": "Lägg till kolumn",
+  "deleteRow": "Ta bort rad",
+  "deleteColumn": "Ta bort kolumn",
+  "tableColors": "Tabellfärger",
+  "cell": "Cell",
+  "row": "Rad",
+  "column": "Kolumn",
   "clear": "Rensa formatering"
 }

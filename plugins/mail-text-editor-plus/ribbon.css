@@ -94,7 +94,7 @@
 }
 .bt-mtep-color > span { display: flex; align-items: center; height: 22px; border-bottom: 3px solid; }
 .bt-mtep-colors { display: inline-flex; align-items: center; gap: 2px; }
-.bt-mtep-color-panel {
+.bt-mtep-color-panel, .bt-mtep-size-panel {
     --panel-width: min(456px, calc(100vw - 16px));
     position: fixed;
     inset: auto;
@@ -114,7 +114,71 @@
     box-shadow: 0 5px 18px color-mix(in srgb, var(--bt-scrim, black) 22%, transparent);
 }
 @position-try --bt-mtep-fit { top: 4px; bottom: auto; }
+.bt-mtep-table { display: inline-flex; align-items: center; }
+.bt-mtep-table > button + button {
+    min-width: 22px;
+    padding-inline: 2px;
+    border-inline-start: 1px solid var(--bt-outline-variant, GrayText);
+}
+.bt-mtep-size-panel { --panel-width: min(280px, calc(100vw - 16px)); }
+.bt-mtep-size-title { display: flex; align-items: center; justify-content: space-between; font-size: .875rem; font-weight: 600; }
+.bt-mtep-size-title output { color: var(--bt-primary, Highlight); font-variant-numeric: tabular-nums; direction: ltr; }
+.bt-mtep-grid { display: grid; grid-template-columns: repeat(8, 1fr); margin: 10px -2px; direction: ltr; }
+.bt-mtep-grid button {
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100%;
+    height: 25px;
+    padding: 0;
+    border: 2px solid transparent;
+    background: var(--bt-surface, Canvas) padding-box;
+    box-shadow: inset 0 0 0 1px var(--bt-outline-variant, GrayText);
+}
+.bt-mtep-grid button.selected {
+    background: var(--bt-primary-container, Highlight) padding-box;
+    box-shadow: inset 0 0 0 1px var(--bt-primary, Highlight);
+}
+.bt-mtep-dimensions { display: grid; grid-template-columns: 1fr auto 1fr auto; align-items: end; gap: 8px; }
+.bt-mtep-dimensions > span { line-height: 32px; }
+.bt-mtep-dimensions label { display: grid; min-width: 0; gap: 4px; font-size: .75rem; }
+.bt-mtep-dimensions input {
+    box-sizing: border-box; width: 100%; min-width: 0; height: 32px; padding-inline: 6px;
+    border: 1px solid var(--bt-outline, GrayText); border-radius: 4px;
+    background: var(--bt-surface, Canvas); color: inherit; font-size: .875rem;
+}
+.bt-mtep-dimensions input:invalid { border-color: var(--bt-error, red); }
+.bt-mtep-dimensions input:focus-visible { outline: 2px solid var(--bt-primary, Highlight); outline-offset: -2px; }
+.bt-mtep-dimensions button {
+    padding-inline: 12px; height: 32px; border-radius: 16px;
+    color: var(--bt-on-primary, HighlightText); background: var(--bt-primary, Highlight);
+}
+.bt-mtep-dimensions button:hover { background: var(--bt-primary, Highlight); filter: brightness(1.12); }
+.bt-mtep-dimensions button:disabled { opacity: .38; }
+#mail-editor:has(.bt-mtep-edges) .text_editor :is(table,td,th) { scroll-margin-block: 24px; }
+.bt-mtep-edges {
+    position: fixed; inset: auto; padding: 0; margin: 0; border: 0; overflow: visible;
+    background: transparent; pointer-events: none; max-width: none; max-height: none;
+}
+.bt-mtep-edges button {
+    position: absolute; display: flex; justify-content: center; align-items: center;
+    height: 22px; width: 22px; padding: 0; border: 0; border-radius: 5px; pointer-events: auto;
+    color: var(--bt-on-surface-variant, CanvasText); background: var(--bt-surface-container-high, Canvas);
+}
+.bt-mtep-edges button:is(:hover,:focus-visible) {
+    background: var(--bt-primary-container, Highlight); color: var(--bt-on-primary-container, HighlightText);
+}
+.bt-mtep-edges .row.handle { right: 100%; top: var(--row-center); transform: translateY(-50%) rotate(90deg); }
+.bt-mtep-edges .column.handle { bottom: 100%; left: var(--column-center); transform: translateX(-50%); }
+.bt-mtep-edges .row.append { top: 100%; left: 0; width: 100%; }
+.bt-mtep-edges .column.append { top: 0; left: 100%; height: 100%; }
 .bt-mtep-color-panel:popover-open { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.bt-mtep-color-scope { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px; }
+.bt-mtep-color-scope button { flex: 1; height: auto; min-height: 32px; padding: 4px 8px; }
+.bt-mtep-color-scope button[aria-pressed="true"] {
+    color: var(--bt-on-primary-container, HighlightText); background: var(--bt-primary-container, Highlight);
+    font-weight: 600;
+}
+.bt-mtep-color:disabled { opacity: .38; cursor: default; }
 .bt-mtep-color-title { margin-bottom: 8px; font-weight: 600; }
 .bt-mtep-swatches { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 2px; }
 .bt-mtep-swatches button {

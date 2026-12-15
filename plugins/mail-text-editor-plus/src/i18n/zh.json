@@ -40,5 +40,16 @@
   "image": "插入图像",
   "video": "插入视频链接",
   "table": "表格",
+  "tableSize": "表格大小",
+  "rows": "行数",
+  "columns": "列数",
+  "addRow": "添加行",
+  "addColumn": "添加列",
+  "deleteRow": "删除行",
+  "deleteColumn": "删除列",
+  "tableColors": "表格颜色",
+  "cell": "单元格",
+  "row": "行",
+  "column": "列",
   "clear": "清除格式"
 }

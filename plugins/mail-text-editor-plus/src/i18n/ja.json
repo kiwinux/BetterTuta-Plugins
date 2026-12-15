@@ -40,5 +40,16 @@
   "image": "画像を挿入",
   "video": "動画リンクを挿入",
   "table": "表",
+  "tableSize": "表のサイズ",
+  "rows": "行",
+  "columns": "列",
+  "addRow": "行を追加",
+  "addColumn": "列を追加",
+  "deleteRow": "行を削除",
+  "deleteColumn": "列を削除",
+  "tableColors": "表の色",
+  "cell": "セル",
+  "row": "行",
+  "column": "列",
   "clear": "フォーマットをクリア"
 }

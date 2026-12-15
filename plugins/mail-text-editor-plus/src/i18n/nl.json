@@ -40,5 +40,16 @@
   "image": "Voeg afbeelding toe",
   "video": "Videolink invoegen",
   "table": "Tabel",
+  "tableSize": "Tabelgrootte",
+  "rows": "Rijen",
+  "columns": "Kolommen",
+  "addRow": "Rij toevoegen",
+  "addColumn": "Kolom toevoegen",
+  "deleteRow": "Rij verwijderen",
+  "deleteColumn": "Kolom verwijderen",
+  "tableColors": "Tabelkleuren",
+  "cell": "Cel",
+  "row": "Rij",
+  "column": "Kolom",
   "clear": "Opmaak wissen"
 }

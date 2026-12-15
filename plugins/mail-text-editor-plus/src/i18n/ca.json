@@ -40,5 +40,16 @@
   "image": "Inseriu imatge",
   "video": "Insereix enllaç de vídeo",
   "table": "Taula",
+  "tableSize": "Mida de la taula",
+  "rows": "Files",
+  "columns": "Columnes",
+  "addRow": "Afegeix una fila",
+  "addColumn": "Afegeix una columna",
+  "deleteRow": "Suprimeix la fila",
+  "deleteColumn": "Suprimeix la columna",
+  "tableColors": "Colors de la taula",
+  "cell": "Cel·la",
+  "row": "Fila",
+  "column": "Columna",
   "clear": "Neteja el formatat"
 }

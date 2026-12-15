@@ -40,5 +40,16 @@
   "image": "Insert image",
   "video": "Insert video link",
   "table": "Table",
+  "tableSize": "Table size",
+  "rows": "Rows",
+  "columns": "Columns",
+  "addRow": "Add row",
+  "addColumn": "Add column",
+  "deleteRow": "Delete row",
+  "deleteColumn": "Delete column",
+  "tableColors": "Table colors",
+  "cell": "Cell",
+  "row": "Row",
+  "column": "Column",
   "clear": "Clear formatting"
 }

@@ -15,9 +15,21 @@ Start a new message, reply to a message or open a saved draft. The **Send as** m
 - **Selected text** gets a small toolbar when you select it with the mouse in the HTML body. Use bold, italic, underline, text or background color, or a link. The toolbar works with the main ribbon collapsed. Click elsewhere or press Escape to dismiss it.
 - **Plain text** opens a text area with native keyboard editing. Links include their address and list items include their marker. Switching back to HTML before editing the plain text restores the formatted body in the open composer. After a plain text edit, switching back uses the edited text.
 - **OpenPGP** uses plain text for encryption and signing. Tuta asks before switching an HTML draft to plain text. Select the grayed-out **HTML** tab to turn off OpenPGP for this draft and switch back. Canceling either prompt leaves the draft unchanged.
-- **Media** uses Tuta's image picker for inline images. The video command inserts an HTTP or HTTPS link that the recipient can open. The table menu specifies rows × columns.
+- **Media** uses Tuta's image picker for inline images. The video command inserts an HTTP or HTTPS link that the recipient can open.
 
 [![The same draft in plain text with links and lists](assets/plain-text.png)](assets/plain-text.png)
+
+## Insert and edit a table
+
+In an HTML draft, select **Table** to insert two rows and three columns at the cursor. The arrow beside **Table** opens **Table size**.
+
+- Point at the grid to preview up to eight rows and eight columns, then click to insert. You can also use the arrow keys and Enter. Escape closes the picker.
+- For an exact size, type the row count, **x**, and the column count. For example, type **10x3** and press Enter. Both fields accept whole numbers from 1 to 100.
+- Move over a cell to show the edge controls. The bottom **+** appends a row. The right **+** appends a column. Use the dots beside a row or above a column to insert after it or delete it.
+- To remove an empty 1 × 1 table, press Backspace inside its last cell or at the start of the following paragraph. Undo restores the table.
+- Click a cell and select **Table colors** beside the size arrow. Choose **Cell**, **Row**, **Column**, or **Table** and set the text or background color. **Custom color…** and **No color** apply to the selected scope.
+
+The draft stores the table and colors as HTML. The editing controls stay in the composer.
 
 ## Access and saved drafts
 
@@ -33,6 +45,6 @@ The format controls and ribbon are under `.bt-mtep`. The plain text area uses `.
 
 See [plugin.json](plugin.json) for the supported **Tuta Desktop** versions and entry points. Compare them with **Current Tuta version** in BetterTuta settings.
 
-[Composer](renderer.js) · [Body conversion](body.js) · [Ribbon](ribbon.js) · [Selection toolbar](selectionToolbar.js) · [Send format](worker.js)
+[Composer](renderer.js) · [Body conversion](body.js) · [Ribbon](ribbon.js) · [Tables](tables.js) · [Colors](colors.js) · [Selection toolbar](selectionToolbar.js) · [Send format](worker.js)
 
 [All plugins](../../README.md#plugin-gallery) · [Install and manage plugins](https://github.com/kiwinux/BetterTuta/blob/main/docs/user-guide.md#try-a-plugin)

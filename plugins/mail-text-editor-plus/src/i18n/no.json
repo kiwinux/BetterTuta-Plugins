@@ -40,5 +40,16 @@
   "image": "Sett inn bilde",
   "video": "Sett inn videolenke",
   "table": "Tabell",
+  "tableSize": "Tabellstørrelse",
+  "rows": "Rader",
+  "columns": "Kolonner",
+  "addRow": "Legg til rad",
+  "addColumn": "Legg til kolonne",
+  "deleteRow": "Slett rad",
+  "deleteColumn": "Slett kolonne",
+  "tableColors": "Tabellfarger",
+  "cell": "Celle",
+  "row": "Rad",
+  "column": "Kolonne",
   "clear": "Tøm formatering"
 }

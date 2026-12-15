@@ -40,5 +40,16 @@
   "image": "Vstavi sliko",
   "video": "Vstavljanje povezave do videoposnetka",
   "table": "Tabela",
+  "tableSize": "Velikost tabele",
+  "rows": "Vrstice",
+  "columns": "Stolpci",
+  "addRow": "Dodaj vrstico",
+  "addColumn": "Dodaj stolpec",
+  "deleteRow": "Izbriši vrstico",
+  "deleteColumn": "Izbriši stolpec",
+  "tableColors": "Barve tabele",
+  "cell": "Celica",
+  "row": "Vrstica",
+  "column": "Stolpec",
   "clear": "Počisti oblikovanje"
 }

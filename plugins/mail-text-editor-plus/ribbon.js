@@ -1,5 +1,6 @@
 import { createColorTools } from "./colors.js"
 import { createSelectionToolbar } from "./selectionToolbar.js"
+import { createTableTools } from "./tables.js"
 
 const blockTags = "div,p,h1,h2,h3,h4,h5,h6"
 
@@ -31,16 +32,11 @@ function indent(squire, step) {
     }
 }
 
-function insertTable(editor, rows, columns) {
-    const cell = '<td style="border:1px solid #888;padding:4px 8px"><br></td>'
-    const row = "<tr>" + cell.repeat(columns) + "</tr>"
-    editor.insertHTML('<table style="border-collapse:collapse"><tbody>' + row.repeat(rows) + "</tbody></table>")
-}
-
 export function createRibbon(api, m, lang) {
     const selections = new WeakMap()
     const ColorTools = createColorTools(m)
     const SelectionToolbar = createSelectionToolbar(m)
+    const { TablePicker, TableEdges } = createTableTools(m, lang)
     return (owner, text, expanded) => {
         const { Icon, IconSize } = api.modules.get("src/ui/base/Icon.ts")
         const { createDropdown } = api.modules.get("src/ui/base/Dropdown.ts")
@@ -72,7 +68,7 @@ export function createRibbon(api, m, lang) {
             type: "button", title: label, "aria-label": label, "aria-pressed": pressed,
             disabled: !squire || !editor.isEditable(),
             onpointerdown: rememberSelection, onmousedown: event => event.preventDefault(),
-            onclick: event => action(event.currentTarget, takeSelection(event.currentTarget)),
+            onclick: event => action(event.currentTarget, takeSelection(event.currentTarget), event),
         }, graphic)
         const command = (label, graphic, action, pressed) => button(label, graphic, (_anchor, range) => run(action, range), pressed)
         const toggle = (label, graphic, tag, enable, disable) => {
@@ -103,11 +99,12 @@ export function createRibbon(api, m, lang) {
             toggle(text.italic, icon("Italic"), "I", "italic", "removeItalic"),
             toggle(text.underline, icon("Underline"), "U", "underline", "removeUnderline"),
         ]
-        const colors = () => m(ColorTools, { text, squire, icon, info, rememberSelection, takeSelection, run, editable: editor.isEditable() })
+        const colors = (table = false) => m(ColorTools, { text, squire, icon, info, rememberSelection, takeSelection, run, table, editable: editor.isEditable() })
         const link = graphic => command(text.link, graphic, () => editor.hasStyle("a") ? squire.removeLink() : editor.makeLink())
         const mini = m(SelectionToolbar, { editor, label: text.selectionTools,
             controls: () => [...textStyles(), divider(), colors(), divider(), link(icon("Chainlink"))] })
-        if (!expanded) return [null, mini]
+        const edges = m(TableEdges, { editor, text, icon, createDropdown, run })
+        if (!expanded) return [null, mini, edges]
         const full = m(".bt-mtep-ribbon", [
             m(".bt-mtep-row", { role: "toolbar", "aria-label": text.text }, [
                 m("span.bt-mtep-caption", text.text),
@@ -134,14 +131,11 @@ export function createRibbon(api, m, lang) {
                     if (URL.canParse(url) && ["http:", "https:"].includes(new URL(url).protocol)) run(() => squire.makeLink(url), range)
                     else await Dialog.message("invalidLink_msg")
                 }),
-                menu(text.table, [icon("GridOutline"), text.table], ["2×2", "2×3", "3×2", "3×3", "4×4"].map(size => [size, size]), size => {
-                    const [rows, columns] = size.split("×").map(Number)
-                    insertTable(editor, rows, columns)
-                }), divider(),
+                m(TablePicker, { editor, text, icon, button, run }), colors(true), divider(),
                 command(text.clear, icon("FormatClear"), () => squire.removeAllFormatting()),
             ]),
         ])
-        return [full, mini]
+        return [full, mini, edges]
     }
 }
 

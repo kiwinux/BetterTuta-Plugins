@@ -40,5 +40,16 @@
   "image": "Kép beillesztése",
   "video": "Videohivatkozás beszúrása",
   "table": "Táblázat",
+  "tableSize": "Táblázat mérete",
+  "rows": "Sorok",
+  "columns": "Oszlopok",
+  "addRow": "Sor hozzáadása",
+  "addColumn": "Oszlop hozzáadása",
+  "deleteRow": "Sor törlése",
+  "deleteColumn": "Oszlop törlése",
+  "tableColors": "Táblázat színei",
+  "cell": "Cella",
+  "row": "Sor",
+  "column": "Oszlop",
   "clear": "A formázás törlése"
 }

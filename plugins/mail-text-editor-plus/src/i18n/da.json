@@ -40,5 +40,16 @@
   "image": "Indsæt billede",
   "video": "Indsæt videolink",
   "table": "Tabel",
+  "tableSize": "Tabelstørrelse",
+  "rows": "Rækker",
+  "columns": "Kolonner",
+  "addRow": "Tilføj række",
+  "addColumn": "Tilføj kolonne",
+  "deleteRow": "Slet række",
+  "deleteColumn": "Slet kolonne",
+  "tableColors": "Tabelfarver",
+  "cell": "Celle",
+  "row": "Række",
+  "column": "Kolonne",
   "clear": "Ryd formatering"
 }

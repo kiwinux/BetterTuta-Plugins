@@ -40,5 +40,16 @@
   "image": "Zamieść obraz",
   "video": "Wstaw link wideo",
   "table": "Tabela",
+  "tableSize": "Rozmiar tabeli",
+  "rows": "Wiersze",
+  "columns": "Kolumny",
+  "addRow": "Dodaj wiersz",
+  "addColumn": "Dodaj kolumnę",
+  "deleteRow": "Usuń wiersz",
+  "deleteColumn": "Usuń kolumnę",
+  "tableColors": "Kolory tabeli",
+  "cell": "Komórka",
+  "row": "Wiersz",
+  "column": "Kolumna",
   "clear": "Wyczyść formatowanie"
 }

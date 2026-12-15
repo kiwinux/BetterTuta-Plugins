@@ -40,5 +40,16 @@
   "image": "Lisa pilt",
   "video": "Lisa videolink",
   "table": "Tabel",
+  "tableSize": "Tabeli suurus",
+  "rows": "Read",
+  "columns": "Veerud",
+  "addRow": "Lisa rida",
+  "addColumn": "Lisa veerg",
+  "deleteRow": "Kustuta rida",
+  "deleteColumn": "Kustuta veerg",
+  "tableColors": "Tabeli värvid",
+  "cell": "Lahter",
+  "row": "Rida",
+  "column": "Veerg",
   "clear": "Vormindus"
 }

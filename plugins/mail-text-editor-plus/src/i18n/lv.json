@@ -40,5 +40,16 @@
   "image": "Ievietot attēlu",
   "video": "Ievietot video saiti",
   "table": "Tabula",
+  "tableSize": "Tabulas izmērs",
+  "rows": "Rindas",
+  "columns": "Kolonnas",
+  "addRow": "Pievienot rindu",
+  "addColumn": "Pievienot kolonnu",
+  "deleteRow": "Dzēst rindu",
+  "deleteColumn": "Dzēst kolonnu",
+  "tableColors": "Tabulas krāsas",
+  "cell": "Šūna",
+  "row": "Rinda",
+  "column": "Kolonna",
   "clear": "Notīrīt formatējumu"
 }
