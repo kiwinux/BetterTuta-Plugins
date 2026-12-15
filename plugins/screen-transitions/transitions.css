@@ -1,0 +1,67 @@
+:where(.header-nav) .nav-bar:has(.bt-tab-background) {
+    isolation: isolate;
+}
+
+.header-nav .nav-button:has(> .bt-tab-background) {
+    position: relative;
+    overflow: visible;
+    background-color: transparent !important;
+}
+
+.header-nav .nav-button[aria-current]:is([href="/mail"], [href="/contact"], [href="/calendar"]) {
+    transition-property: none;
+}
+
+.bt-tab-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+:root:is(:active-view-transition-type(bt-content-slide), :active-view-transition-type(bt-calendar-slide)) {
+    view-transition-name: none;
+}
+
+:root:active-view-transition-type(bt-content-slide) #root > [data-bt-slide-section] .view-columns > .view-column:is([role=main], [role=main] ~ .view-column):not([inert]) {
+    view-transition-name: match-element;
+    view-transition-class: bt-slide-pane;
+}
+
+:root:active-view-transition-type(bt-calendar-slide) [data-bt-calendar-body] {
+    view-transition-name: bt-calendar-body;
+    view-transition-class: bt-slide-pane;
+}
+
+:root:is(:active-view-transition-type(bt-content-slide), :active-view-transition-type(bt-calendar-slide))::view-transition {
+    clip-path: var(--bt-pane-clip);
+    pointer-events: none;
+}
+
+::view-transition-group(*.bt-slide-pane) {
+    animation: none;
+}
+
+::view-transition-old(*.bt-slide-pane) {
+    animation: bt-pane-leave 320ms cubic-bezier(.4, 0, .2, 1) both;
+    mix-blend-mode: normal;
+}
+
+::view-transition-new(*.bt-slide-pane) {
+    animation: bt-pane-enter 320ms cubic-bezier(.4, 0, .2, 1) both;
+    mix-blend-mode: normal;
+}
+
+@keyframes bt-pane-leave {
+    from { translate: 0; }
+    to { translate: calc(-1 * var(--bt-pane-travel)) 0; }
+}
+
+@keyframes bt-pane-enter {
+    from { translate: var(--bt-pane-travel) 0; }
+    to { translate: 0; }
+}
